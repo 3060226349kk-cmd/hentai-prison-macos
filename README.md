@@ -60,7 +60,7 @@ GAME_DIR="/path/to/HentaiPrison/game" ./scripts/pipeline.sh
 
 - 首次启动若未在默认路径（`~/Projects/Gal/HentaiPrison/game`）找到游戏，会弹出中文面板让您选择含 `HENPRI.pfs` 的游戏目录，之后自动记住位置。
 - 存档、设置、自动备份与日志：`~/Library/Application Support/Hentai Prison/`（`savedata/`、`Backups/`、`Logs/engine.log`）。原生支持读取 PC 版 `BOWX`/`BOWG`/`BOWS` 存档与 `ARCV v2` 存档（含 PNG 缩略图与 BGM/SE 恢复）。
-- 高刷新率屏幕（如 120 Hz ProMotion）默认锁稳 60 FPS，60 Hz 屏幕走硬件垂直同步；支持通过 `HENPRI_HOME` 环境变量做完全隔离测试。
+- 高刷新率屏幕（如 120 Hz ProMotion）默认锁稳 60 FPS，60 Hz 屏幕走硬件垂直同步；Retina 屏自动启用分档 2× 超采样渲染（`1600×900 → 3200×1800` 离屏 FBO + 200% HiDPI 字体光栅化，跨倍率切换保留打字机进度，无需额外菜单开关）；支持通过 `HENPRI_HOME` 环境变量做完全隔离测试。
 - 菜单栏（简体中文）：
   - 「Hentai Prison」：导入 PC 版存档（先自动 ZIP 备份）、一键解锁全 CG（从游戏目录 `_saves/全CG存档/saveg.dat` 按白名单仅合并 `g.script` 并补齐 v1.0.2 图鉴条目，先刷盘并备份当前存档，绝不覆盖进度槽与语言设置）、备份当前存档、打开存档目录、查看运行日志、重新选择游戏目录
   - 「编辑」：标准撤销/剪切/拷贝/粘贴/全选
@@ -74,9 +74,9 @@ GAME_DIR="/path/to/HentaiPrison/game" ./scripts/pipeline.sh
 - 新增 `host/`：《Hentai Prison》配置头 `port_config.h` 与离屏 ANGLE Metal 实包审计器 `audit_henpri_assets.cpp`
 - 新增 `scripts/`：ANGLE 提取、FFmpeg 7.1.1 静态构建、源码树 SHA 新鲜度校验、断点续跑流水线与原子打包验签脚本
 - 扩展 `engine/`：
-  - 新增统一配置驱动 macOS AppKit + ANGLE Metal 宿主 `src/host/port_app.mm`（含 `kqueue` 帧节拍、休眠/弹窗挂起、WindowBridge 全屏与 `iarsys64` 分辨率桥接、首启同会话全 CG 解锁前自动刷盘备份，以及 `--headless-qa` 离屏闭环验证模式）
-  - 新增 RFT3 外字点阵字体渲染与 TTF 混排、Theora 0 字节重复帧容错与同步 `_m.ogv` 灰度遮罩合成、`GlyphAtlas` 阴影与东亚负字距、透明像素 `clickablethreshold` 命中与全屏不透明背景层拦截（修复 Extra CG 鉴赏点击穿透）
-  - 修复编译态 `[jump]/[call]` 前置 `FilterTag` 条件判断、`[wait time=0]` 在后台平移期间不误卡 UI、`[tweenset]` 无限段检查点与缩略图路径归一化、以及 `ARCV v2` BGM/SE 连续性恢复
+  - 新增统一配置驱动 macOS AppKit + ANGLE Metal 宿主 `src/host/port_app.mm`（含 Retina 自动分档 2× FBO 与 200% HiDPI 字体超采样、`kqueue` 帧节拍、休眠/弹窗挂起、WindowBridge 全屏与 `iarsys64` 分辨率桥接、首启同会话全 CG 解锁前自动刷盘备份与 `full_cg_unlock.zip` 白名单打包校验，以及 `--headless-qa` / `--render-scale` 离屏闭环验证模式）
+  - 新增 RFT3 外字点阵字体渲染与 TTF 混排、Theora 0 字节重复帧容错与同步 `_m.ogv` 灰度遮罩合成、`GlyphAtlas` 阴影与东亚负字距（20 页图集防 2× 驱逐抖动）、非全屏透明像素 8×8 Alpha 采样与 `clickablethreshold` 命中及全屏不透明背景层拦截（修复 Extra CG 鉴赏点击穿透）
+  - 修复编译态 `[jump]/[call]` 前置 `FilterTag` 条件判断、`[wait time=0]` / `[wait video=...]` / `[video loop=...]` 解析、`[tweenset]` 无限段检查点与缩略图路径归一化、孤立原生 `autosave.dat` 自动建索引，以及 `ARCV v2` BGM/SE 连续性恢复
 
 ## 给 AI agent 的说明
 

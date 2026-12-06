@@ -58,7 +58,7 @@ GAME_DIR="/path/to/HentaiPrison/game" ./scripts/pipeline.sh
 
 - On first launch, if `~/Projects/Gal/HentaiPrison/game` is absent, a dialog prompts for the folder containing `HENPRI.pfs` and remembers your choice.
 - Saves, settings, automatic ZIP backups, and logs: `~/Library/Application Support/Hentai Prison/` (`savedata/`, `Backups/`, `Logs/engine.log`). Set `HENPRI_HOME` to isolate test runs.
-- Locked to a steady 60 fps by default on 120 Hz ProMotion panels; notch-safe fullscreen (`⌃⌘F`) syncs bidirectionally with the in-game config menu and `iarsys64` resolution switching; lossless PNG screenshots (`⌘S` → `~/Pictures/Hentai Prison/`).
+- Locked to a steady 60 fps by default on 120 Hz ProMotion panels; automatic tiered Retina 2× supersampling (`1600×900 → 3200×1800` internal FBO + 200% HiDPI font rasterization, preserving typewriter progress across scale transitions without extra menu toggles); notch-safe fullscreen (`⌃⌘F`) syncs bidirectionally with the in-game config menu and `iarsys64` resolution switching; lossless PNG screenshots (`⌘S` → `~/Pictures/Hentai Prison/`).
 - Full-CG unlock merges only `g.script` from `_saves/全CG存档/saveg.dat` (with v1.0.2 gallery supplement) after flushing live settings and creating a ZIP backup — never touching progress slots or language preferences.
 - In-game keys match Qruppo's `advkey.def`: distinct `Esc` (Config/Exit) and `Backspace` (Cancel), Return/`Z`, `Space` (hide text), `A` (auto), `S` (skip), `R`/`PageUp` (backlog), `V` (voice replay), `W` (menu), `Ctrl` (force skip), `F1`/`F2` (quick save/load), and `F3`–`F12`.
 
@@ -68,7 +68,7 @@ Built on [SIRENA-Core/artemis-compat](https://github.com/SIRENA-Core/artemis-com
 
 - Added `host/`: `port_config.h` and offscreen ANGLE Metal asset auditor `audit_henpri_assets.cpp`
 - Added `scripts/`: ANGLE staging, SHA-256 verified static FFmpeg 7.1.1 build, engine source-tree SHA freshness checks, and checkpointed build/verification pipeline
-- Extended `engine/`: shared config-driven AppKit + ANGLE Metal host (`src/host/port_app.mm`), RFT3 gaiji bitmap font + mixed TTF rendering, 0-byte Theora repeat-frame & `_m.ogv` alpha-mask compositing, `GlyphAtlas` shadows & CJK kerning, alpha `clickablethreshold` & opaque-backdrop click blocking, `FilterTag` gating on compiled `[jump]/[call]`, `[wait time=0]` & `[tweenset]` checkpoint/thumbnail hardening, v1.0.2 Full-CG supplement, and `ARCV v2` BGM/SE save-load continuity.
+- Extended `engine/`: shared config-driven AppKit + ANGLE Metal host (`src/host/port_app.mm`) with automatic tiered Retina 2× FBO & 200% HiDPI font supersampling (20-page `GlyphAtlas`), RFT3 gaiji bitmap font + mixed TTF rendering, 0-byte Theora repeat-frame & `_m.ogv` alpha-mask compositing, `GlyphAtlas` shadows & CJK kerning, 8×8 alpha transparency sampling + `clickablethreshold` & opaque-backdrop click blocking, `FilterTag` gating on compiled `[jump]/[call]`, `[wait time=0]` / `[wait video=...]` / `[video loop=...]` & `[tweenset]` checkpoint/thumbnail hardening, orphan native `autosave.dat` indexing, `full_cg_unlock.zip` whitelist verification, v1.0.2 Full-CG supplement, and `ARCV v2` BGM/SE save-load continuity.
 
 ## Notes for AI agents
 

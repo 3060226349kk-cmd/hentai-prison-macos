@@ -46,7 +46,7 @@ GAME_DIR="/path/to/HentaiPrison/game" ./scripts/pipeline.sh
 
 - 初回起動時、`~/Projects/Gal/HentaiPrison/game` にゲームが見つからなければフォルダ選択ダイアログが開きます。
 - セーブ・設定・自動バックアップ・ログ：`~/Library/Application Support/Hentai Prison/`（`HENPRI_HOME` で分離テスト可能）。
-- ProMotion 120Hz 画面では既定で 60fps 固定、ノッチ回避フルスクリーン（`⌃⌘F`、ゲーム内設定・`iarsys64` 解像度変更と双方向同期）、ロスレススクリーンショット（`⌘S` → `~/Pictures/Hentai Prison/`）に対応。
+- ProMotion 120Hz 画面では既定で 60fps 固定、Retina 環境では自動 2× スーパーサンプリング描画（`1600×900 → 3200×1800` FBO＋200% HiDPI フォント、切替時もタイプライター進行を保持）、ノッチ回避フルスクリーン（`⌃⌘F`、ゲーム内設定・`iarsys64` 解像度変更と双方向同期）、ロスレススクリーンショット（`⌘S` → `~/Pictures/Hentai Prison/`）に対応。
 - ゲーム内キーは Qruppo の `advkey.def` に準拠（`Esc` と `Backspace` を独立処理、Enter/`Z`、`Space`、`A`/`S`/`R`/`V`/`W`、`Ctrl`、`F1`–`F12`）。
 
 ## クレジット & ライセンス
